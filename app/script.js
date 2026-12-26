@@ -5,10 +5,11 @@ const form=document.querySelector('#enquiry-form'),status=document.querySelector
 document.querySelectorAll('.select-service').forEach(a=>a.addEventListener('click',()=>{form.elements.service.value=a.dataset.service}));
 const localDate=new Date();localDate.setMinutes(localDate.getMinutes()-localDate.getTimezoneOffset());form.elements.date.min=localDate.toISOString().split('T')[0];
 function enquiry(){const d=new FormData(form);return 'Hello AJ,\n\nI would like to enquire about a photography session.\n\nName: '+d.get('name')+'\nEmail: '+d.get('email')+'\nService: '+d.get('service')+'\nPreferred date: '+(d.get('date')||'Flexible')+'\nLocation: '+(d.get('location')||'To be discussed')+'\n\n'+d.get('message')+'\n\nThank you!'}
-// Enquiries go to the same email API as the photos site (photos/src/scripts/contact.js):
+// Enquiries go to the email API (same payload as photos/src/scripts/contact.js). The Function App is linked to
+// this Static Web App, so it is served from this site's own /api path:
 // POST {API_URL}/send/email, JSON { Name, Email, Subject, Message }, reCAPTCHA v3 token in X-ReCaptcha-Token.
 // If the API can't be reached, fall back to opening the visitor's email app so no enquiry is lost.
-const API_URL='https://pixelbyaj.com.au/api',RECAPTCHA_SITE_KEY='6LdTJJgrAAAAAMv1WPNYbMbkwVom9qDyTzQxqxRz',submitButton=form.querySelector('button[type="submit"]');
+const API_URL='/api',RECAPTCHA_SITE_KEY='6LdTJJgrAAAAAMv1WPNYbMbkwVom9qDyTzQxqxRz',submitButton=form.querySelector('button[type="submit"]');
 function recaptchaToken(){return new Promise((resolve,reject)=>{if(!window.grecaptcha){reject(new Error('reCAPTCHA not loaded'));return}grecaptcha.ready(()=>grecaptcha.execute(RECAPTCHA_SITE_KEY,{action:'submit'}).then(resolve,reject))})}
 function apiPayload(){const d=new FormData(form);return{Name:d.get('name'),Email:d.get('email'),Subject:'Photography enquiry – '+d.get('service'),Message:d.get('message')+'\n\nService: '+d.get('service')+'\nPreferred date: '+(d.get('date')||'Flexible')+'\nLocation: '+(d.get('location')||'To be discussed')}}
 function openEmailApp(){const subject='Photography enquiry – '+form.elements.service.value;status.textContent='We couldn\'t send your enquiry directly, so your email app is opening with it filled in. Please review and send it from there, or copy the enquiry and email it manually.';copy.hidden=false;window.location.href='mailto:pixelbyaj@outlook.com.au?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(enquiry())}
