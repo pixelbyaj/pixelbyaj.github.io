@@ -1,19 +1,21 @@
-var staticCacheName = "pixelbyaj";
-
-self.addEventListener("install", function(e) {
-    e.waitUntil(
-        caches.open(staticCacheName).then(function(cache) {
-            return cache.addAll(["/"]);
-        })
-    );
+// Retired: the old homepage registered this worker with a cache-first "/" entry.
+// Browsers re-fetch this file on navigation, so this version clears the cache
+// and unregisters itself, ensuring returning visitors see the current homepage.
+self.addEventListener("install", function () {
+    self.skipWaiting();
 });
 
-self.addEventListener("fetch", function(event) {
-    console.log(event.request.url);
-
-    event.respondWith(
-        caches.match(event.request).then(function(response) {
-            return response || fetch(event.request);
-        })
+self.addEventListener("activate", function (event) {
+    event.waitUntil(
+        caches.keys()
+            .then(function (keys) {
+                return Promise.all(keys.filter(function (k) { return k === "pixelbyaj"; })
+                    .map(function (k) { return caches.delete(k); }));
+            })
+            .then(function () { return self.registration.unregister(); })
+            .then(function () { return self.clients.matchAll({ type: "window" }); })
+            .then(function (clients) {
+                clients.forEach(function (c) { c.navigate(c.url); });
+            })
     );
 });
