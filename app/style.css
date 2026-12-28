@@ -192,3 +192,20 @@ dialog[open]{animation:gallery-in .32s cubic-bezier(.2,.7,.25,1) both}
   .camera-shutter{background:#191e1a;clip-path:inset(0 0 var(--iris-radius) 0)}
 }
 @media(prefers-reduced-motion:reduce){.camera-shutter{display:none!important}}
+
+/* Aerial / drone photography */
+.aerial{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;border-top:1px solid var(--line)}
+.aerial-figure{margin:0}
+.aerial-figure img{height:auto;aspect-ratio:16/9}
+.aerial-figure figcaption{font-size:13px;color:#626358;margin-top:10px}
+.aerial-copy h2{margin-bottom:22px}
+.aerial-copy>p:not(.eyebrow):not(.aerial-rules){font-size:18px;color:#575950;margin:0 0 16px}
+.aerial-copy ul{padding:0;margin:0 0 22px;list-style:none;font-size:14px}
+.aerial-copy li:before{content:"·";color:var(--accent);font-weight:bold;margin-right:8px}
+.credential{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);padding:20px 22px;margin:0 0 18px}
+.credential .eyebrow{margin-bottom:10px}
+.credential dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0;font-size:14px}
+.credential dt{color:#626358}
+.credential dd{margin:0;font-weight:bold}
+.aerial-rules{font-size:13px;color:#626358;margin:0 0 20px}
+@media(max-width:900px){.aerial{grid-template-columns:1fr;gap:30px}}
