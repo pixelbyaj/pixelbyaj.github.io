@@ -22,7 +22,7 @@ document.querySelector('#year').textContent=new Date().getFullYear();
 
 // Reveal content only as it enters the viewport, with a full motion-reduced fallback.
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const revealTargets=[...document.querySelectorAll('.section-heading,.style-intro,.film-gallery,.sample-label,.about>div,.steps article,.enquire-copy,.enquire form')];
+const revealTargets=[...document.querySelectorAll('.section-heading,.style-intro,.film-gallery,.sample-label,.about>div,.steps article,.enquire-copy,.enquire form,.aerial-figure,.aerial-copy')];
 if('IntersectionObserver' in window && !reduceMotion.matches){
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
